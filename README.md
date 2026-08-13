@@ -23,7 +23,7 @@ Requires **Python 3.10+**. Takes about a minute. **No API key and no network
 access are needed** — the demo uses a built-in offline provider.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/media-gen-arena.git
+git clone https://github.com/renayunn/media-gen-arena.git
 cd media-gen-arena
 pip install -e ".[all]"
 arena demo

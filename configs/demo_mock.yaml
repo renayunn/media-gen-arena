@@ -1,0 +1,44 @@
+# Offline demo configuration — no API key, no cost, no network.
+#
+# The mock provider generates deterministic images from a hash of
+# (model, prompt, seed). Each model carries a hidden `quality` used only by the
+# synthetic rater panel in `arena demo`, so the fitted ratings can be checked
+# against a known answer. Real providers ignore `quality` entirely.
+
+name: demo-mock
+description: Offline end-to-end demonstration using the mock provider.
+prompt_set: prompts/standard_v1.jsonl
+output_dir: runs
+concurrency: 8
+seeds: [0]
+
+models:
+  - id: mock-strong
+    provider: mock
+    model: mock/strong
+    modality: image
+    params:
+      quality: 1.20
+
+  - id: mock-good
+    provider: mock
+    model: mock/good
+    modality: image
+    params:
+      quality: 0.45
+
+  - id: mock-mid
+    provider: mock
+    model: mock/mid
+    modality: image
+    params:
+      quality: 0.00
+
+  - id: mock-weak
+    provider: mock
+    model: mock/weak
+    modality: image
+    params:
+      quality: -0.85
+      # 5% of requests fail, so the pipeline is exercised against partial data
+      fail_rate: 0.05

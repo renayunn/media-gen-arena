@@ -1,0 +1,30 @@
+# Real video-generation run via Replicate.
+#
+# Video is slower and far more expensive than image generation. Start with a
+# handful of prompts and one seed, confirm the outputs are what you expect, then
+# scale up. Note `supports_seed: false` on models that ignore a seed — setting it
+# tells the harness not to send one and not to claim reproducibility it does not have.
+
+name: video-v1
+description: Standard video benchmark. Expect minutes per clip and real cost.
+prompt_set: prompts/standard_v1.jsonl
+output_dir: runs
+concurrency: 2
+seeds: [0]
+
+models:
+  - id: wan-t2v
+    provider: replicate
+    model: wan-video/wan-2.1-t2v-480p
+    modality: video
+    params:
+      num_frames: 81
+
+  - id: kling-v16
+    provider: replicate
+    model: kwaivgi/kling-v1.6-standard
+    modality: video
+    params:
+      duration: 5
+      aspect_ratio: "16:9"
+      supports_seed: false

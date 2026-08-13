@@ -1,0 +1,42 @@
+# Real image-generation run via Replicate.
+#
+# Requires REPLICATE_API_TOKEN (see .env.example). Every model receives the same
+# prompt set, the same seeds, and the same output dimensions — anything that
+# differs between models other than the model itself is a confound.
+#
+# Model references are `owner/name` or `owner/name:version`. Pinning a version
+# is strongly preferred for benchmarking: `owner/name` floats, so a rerun three
+# weeks later may silently be a different model.
+
+name: image-v1
+description: Standard image benchmark across three open image models.
+prompt_set: prompts/standard_v1.jsonl
+output_dir: runs
+concurrency: 4
+seeds: [0, 1]
+
+models:
+  - id: flux-schnell
+    provider: replicate
+    model: black-forest-labs/flux-schnell
+    modality: image
+    params:
+      aspect_ratio: "1:1"
+      output_format: png
+      num_inference_steps: 4
+
+  - id: flux-dev
+    provider: replicate
+    model: black-forest-labs/flux-dev
+    modality: image
+    params:
+      aspect_ratio: "1:1"
+      output_format: png
+
+  - id: sdxl
+    provider: replicate
+    model: stability-ai/sdxl
+    modality: image
+    params:
+      width: 1024
+      height: 1024

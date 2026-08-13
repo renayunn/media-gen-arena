@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Generated data — runs can be gigabytes of media
+runs/
+studies/
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store

@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-gen-arena"
+version = "0.1.0"
+description = "Benchmarking pipeline for image and video generation models: standardized prompt execution, blind human preference collection, Bradley-Terry ratings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rena Yun" }]
+keywords = ["benchmarking", "evaluation", "bradley-terry", "image-generation", "video-generation"]
+
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Everything needed to serve the voting interface.
+web = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+]
+# Real generation via Replicate.
+replicate = [
+    "replicate>=0.25",
+    "httpx>=0.26",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+# Convenience: everything.
+all = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "replicate>=0.25",
+    "httpx>=0.26",
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+arena = "arena.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["arena*"]
+
+[tool.setuptools.package-data]
+arena = ["web/templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "PLC"]
+ignore = ["E501"]
